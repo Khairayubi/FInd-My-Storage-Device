@@ -24,7 +24,7 @@ NETWORKS:
 $wifi
 "@
 
-Invoke-RestMethod "https://ntfy.sh/YOUR-RANDOM-TOPIC" `
+Invoke-RestMethod "https://ntfy.sh/Lost_usb_windows" `
   -Method Post -ContentType "text/plain" `
   -Headers @{ Title = "Lost device found (Windows)" } -Body $msg
 
